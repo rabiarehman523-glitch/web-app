@@ -97,17 +97,10 @@ async function main() {
   ok(Number(o.tax_amount) === Math.round(Number(o.total) * 18 / 118 * 100) / 100, 'tax included = total × 18 ÷ 118');
 
   section('4. Back office: alert, confirmation by an Order Handler, role enforcement (A10, A14)');
-<<<<<<< HEAD
   r = await handler.req('/api/auth/login', { body: { email: 'handler@metroshoes.pk', password: 'Handler@123' } }); ok(r.status === 200, 'order handler signs in');
   r = await handler.req('/api/staff/alerts'); ok(r.data.awaiting >= 1 && r.data.unread >= 1, 'new-order alert is visible to staff', r.data);
   r = await cust.req(`/api/staff/orders/${orderNo}/contact`, { body: { method: 'phone', outcome: 'confirmed' } }); ok(r.status === 403, 'customers cannot use staff endpoints');
   r = await wh.req('/api/auth/login', { body: { email: 'warehouse@metroshoes.pk', password: 'Warehouse@123' } });
-=======
-  r = await handler.req('/api/auth/login', { body: { email: 'handler@maisonsole.pk', password: 'Handler@123' } }); ok(r.status === 200, 'order handler signs in');
-  r = await handler.req('/api/staff/alerts'); ok(r.data.awaiting >= 1 && r.data.unread >= 1, 'new-order alert is visible to staff', r.data);
-  r = await cust.req(`/api/staff/orders/${orderNo}/contact`, { body: { method: 'phone', outcome: 'confirmed' } }); ok(r.status === 403, 'customers cannot use staff endpoints');
-  r = await wh.req('/api/auth/login', { body: { email: 'warehouse@maisonsole.pk', password: 'Warehouse@123' } });
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   r = await wh.req(`/api/staff/orders/${orderNo}/contact`, { body: { method: 'phone', outcome: 'confirmed' } }); ok(r.status === 403, 'warehouse staff cannot confirm orders');
   r = await handler.req(`/api/staff/orders/${orderNo}/advance`, { body: { to: 'picking_packing' } }); ok(r.status >= 400, 'cannot skip the confirmation step');
   r = await handler.req(`/api/staff/orders/${orderNo}/contact`, { body: { method: 'phone', outcome: 'no_response', notes: 'No answer' } }); ok(r.status === 200, 'contact attempt recorded (no response)');
@@ -162,11 +155,7 @@ async function main() {
     ok((await stockOf(cust, heel.id)) === s1 - 1 && r.status === 200, 'in-store sale reduces website stock immediately', r.data);
     const bad = await guest.req('/api/pos/sale', { body: { store: 'Lahore Mall', items: [{ sku: heel.sku, qty: 1 }] }, headers: { 'x-api-key': 'wrong' } }); ok(bad.status === 401, 'POS endpoint rejects a wrong API key');
   }
-<<<<<<< HEAD
   r = await admin.req('/api/auth/login', { body: { email: 'admin@metroshoes.pk', password: 'Admin@12345' } });
-=======
-  r = await admin.req('/api/auth/login', { body: { email: 'admin@maisonsole.pk', password: 'Admin@12345' } });
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   r = await admin.req('/api/staff/inventory', { body: { action: 'adjust', variantId: heel.id, delta: 1, reason: 'e2e restore' } }); ok(r.status === 200, 'administrator can make a manual adjustment with a reason');
   if (posOff) await admin.req('/api/staff/inventory', { body: { action: 'adjust', variantId: heel.id, delta: -1, reason: 'e2e undo' } });
 

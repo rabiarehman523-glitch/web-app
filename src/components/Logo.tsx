@@ -1,18 +1,10 @@
 import { useId } from "react";
 
-<<<<<<< HEAD
 /** Metro Shoes logo: a lowercase "m" built from two arches (white + terracotta) in a rounded square, plus a two-weight wordmark. */
 export function LogoMark({ size = 38 }: { size?: number }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg className="brand-mark" width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Metro Shoes logo" focusable="false">
-=======
-/** Maison Sole logo: a lowercase "m" built from two arches (white + terracotta) in a rounded square, plus a two-weight wordmark. */
-export function LogoMark({ size = 38 }: { size?: number }) {
-  const id = useId().replace(/:/g, "");
-  return (
-    <svg className="brand-mark" width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Maison Sole logo" focusable="false">
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       <defs>
         <linearGradient id={`${id}a`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#222a33" /><stop offset="1" stopColor="#0d1014" /></linearGradient>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f08a5d" /><stop offset="1" stopColor="#c4552f" /></linearGradient>
@@ -29,11 +21,7 @@ export default function Logo({ tagline, size = 38 }: { tagline?: string; size?: 
   return (
     <span className="brand-lockup">
       <LogoMark size={size} />
-<<<<<<< HEAD
       <span className="brand-text"><span className="w1">Metro</span><span className="w2">Shoes</span>{tagline && <small>{tagline}</small>}</span>
-=======
-      <span className="brand-text"><span className="w1">Maison</span><span className="w2">Sole</span>{tagline && <small>{tagline}</small>}</span>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     </span>
   );
 }

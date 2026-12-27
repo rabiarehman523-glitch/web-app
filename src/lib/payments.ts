@@ -12,11 +12,7 @@
 import { SignJWT, jwtVerify } from 'jose';
 import { HttpError } from './errors';
 
-<<<<<<< HEAD
 const key = () => new TextEncoder().encode(process.env.SESSION_SECRET || 'dev-only-secret-metro-shoes-please-change-0123456789');
-=======
-const key = () => new TextEncoder().encode(process.env.SESSION_SECRET || 'dev-only-secret-maison-sole-please-change-0123456789');
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
 export function luhn(num: string): boolean {
   let sum = 0, alt = false;

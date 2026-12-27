@@ -60,11 +60,7 @@ const A = 'MS-HL-001-BLA-UK5', B = 'MS-FL-001-BLA-UK6', BAG = 'MS-TT-001-BLA-LEA
 
 beforeAll(async () => {
   await db();
-<<<<<<< HEAD
   [handler, warehouse, admin, ayesha, sana, emma] = await Promise.all(['handler@metroshoes.pk', 'warehouse@metroshoes.pk', 'admin@metroshoes.pk', 'ayesha@example.com', 'sana@example.com', 'emma@example.co.uk'].map(userBy));
-=======
-  [handler, warehouse, admin, ayesha, sana, emma] = await Promise.all(['handler@maisonsole.pk', 'warehouse@maisonsole.pk', 'admin@maisonsole.pk', 'ayesha@example.com', 'sana@example.com', 'emma@example.co.uk'].map(userBy));
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   for (const s of [A, B, BAG, SCARF, EARR]) await setStock(s, 20, 0);
 });
 

@@ -28,15 +28,11 @@ const PERF_INDEXES = `
 export async function ensureSchemaAndSeed(d: Db) {
   const exists = (await d.query<{ t: string | null }>(`select to_regclass('public.users')::text as t`)).rows[0]?.t;
   if (!exists) await d.exec(schemaSql());
-<<<<<<< HEAD
   const flags = new Set((await d.query<{ key: string }>(`select key from settings where key in ('seeded', 'perf_indexes_v1', 'brand_emails_v1')`)).rows.map((r) => r.key));
   if (!flags.has('brand_emails_v1')) { // databases created before the Metro Shoes rename: staff demo logins move from @maisonsole.pk to @metroshoes.pk once
     await d.query(`update users set email = replace(email, '@maisonsole.pk', '@metroshoes.pk') where role <> 'customer' and email like '%@maisonsole.pk'`);
     await d.query(`insert into settings(key, value) values ('brand_emails_v1', 'true'::jsonb) on conflict (key) do nothing`);
   }
-=======
-  const flags = new Set((await d.query<{ key: string }>(`select key from settings where key in ('seeded', 'perf_indexes_v1')`)).rows.map((r) => r.key));
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   if (!flags.has('perf_indexes_v1')) { // databases created before 1.8.0 get the extra indexes once (new ones get them from schema.sql)
     await d.exec(PERF_INDEXES);
     await d.query(`insert into settings(key, value) values ('perf_indexes_v1', 'true'::jsonb) on conflict (key) do nothing`);
@@ -99,15 +95,9 @@ async function seedAll(q: Queryable) {
   const mk = async (email: string, name: string, mobile: string, pw: string, region: 'PK' | 'UK', role: string) =>
     (await q.query<any>(`insert into users(email,full_name,mobile,password_hash,region,role,email_verified) values ($1,$2,$3,$4,$5,$6,true) returning id`,
       [email, name, mobile, await bcrypt.hash(pw, 10), region, role])).rows[0].id as number;
-<<<<<<< HEAD
   const admin = await mk('admin@metroshoes.pk', 'Areeba Khan', '+923001110001', 'Admin@12345', 'PK', 'admin');
   const handler = await mk('handler@metroshoes.pk', 'Bilal Ahmed', '+923001110002', 'Handler@123', 'PK', 'order_handler');
   const warehouse = await mk('warehouse@metroshoes.pk', 'Hina Malik', '+923001110003', 'Warehouse@123', 'PK', 'warehouse');
-=======
-  const admin = await mk('admin@maisonsole.pk', 'Areeba Khan', '+923001110001', 'Admin@12345', 'PK', 'admin');
-  const handler = await mk('handler@maisonsole.pk', 'Bilal Ahmed', '+923001110002', 'Handler@123', 'PK', 'order_handler');
-  const warehouse = await mk('warehouse@maisonsole.pk', 'Hina Malik', '+923001110003', 'Warehouse@123', 'PK', 'warehouse');
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const cust = {
     ayesha: await mk('ayesha@example.com', 'Ayesha Siddiqui', '+923211234567', 'Customer@123', 'PK', 'customer'),
     sana: await mk('sana@example.com', 'Sana Rehman', '+923331234567', 'Customer@123', 'PK', 'customer'),

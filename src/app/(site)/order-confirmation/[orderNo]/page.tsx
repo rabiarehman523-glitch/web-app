@@ -31,11 +31,7 @@ export default async function Confirmation({ params }: { params: Promise<{ order
         {o.status === "awaiting_confirmation" && <> within <Countdown deadline={o.confirm_deadline} prefix="" /> ({o.payment_method === "bank_transfer" ? rules.bankTransferHours : rules.confirmHours}h window)</>}
         {o.payment_method !== "card" ? " by phone" : " by phone, email or SMS"} to confirm. We cannot process the order until it is confirmed; unconfirmed orders are cancelled automatically and any payment refunded.</div></div>
       <p className="sm muted mb-3"><Mail size={14} style={{ display: "inline", verticalAlign: "-2px" }} /> An acknowledgement was sent to {o.contact_email} and by SMS to {o.contact_phone}.</p>
-<<<<<<< HEAD
       {o.payment_method === "bank_transfer" && <div className="mb-3"><Note kind="warn" icon={<Landmark size={18} />}><strong>Bank transfer details</strong> — send {fmt(o.total, c)} to Metro Shoes (Pvt) Ltd, IBAN PK00 METR 0000 0000 1234 5678, reference {o.order_no}. Payment must arrive by <strong>{fmtDate(o.payment_due_at)}</strong> or the order is cancelled.</Note></div>}
-=======
-      {o.payment_method === "bank_transfer" && <div className="mb-3"><Note kind="warn" icon={<Landmark size={18} />}><strong>Bank transfer details</strong> — send {fmt(o.total, c)} to Maison Sole (Pvt) Ltd, IBAN PK00 METR 0000 0000 1234 5678, reference {o.order_no}. Payment must arrive by <strong>{fmtDate(o.payment_due_at)}</strong> or the order is cancelled.</Note></div>}
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
       <div className="card mb-3">
         <div className="card-head"><h2>Receipt</h2><span className="xs muted">Placed {fmtDate(o.placed_at)}</span></div>

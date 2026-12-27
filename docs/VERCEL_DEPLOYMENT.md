@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # Deploying Metro Shoes to Vercel (free) - end-to-end plan
-=======
-# Deploying Maison Sole to Vercel (free) - end-to-end plan
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
 Stack on the free tier: **Vercel Hobby** (the Next.js app) + **Supabase** (PostgreSQL). Free-tier limits change, so check each site's pricing page before you start.
 Total time: about 45 minutes the first time.
@@ -21,11 +17,7 @@ Total time: about 45 minutes the first time.
    Remember to remove (or comment out) that `DATABASE_URL` line again if you want local development to use the built-in database.
 
 ## Phase 2 - Put the code on GitHub (5 min)
-<<<<<<< HEAD
 1. Create a private repository, then from the project folder: `git init`, `git add .`, `git commit -m "Metro Shoes"`, `git remote add origin <url>`, `git push -u origin main`.
-=======
-1. Create a private repository, then from the project folder: `git init`, `git add .`, `git commit -m "Maison Sole"`, `git remote add origin <url>`, `git push -u origin main`.
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 2. Check on GitHub that `.env.local` is **not** there.
 
 ## Phase 3 - Create the Vercel project (10 min)
@@ -36,11 +28,7 @@ Total time: about 45 minutes the first time.
 |---|---|
 | `DATABASE_URL` | the Supabase pooler URI from Phase 1 |
 | `SESSION_SECRET` | your random 48+ characters (required in production) |
-<<<<<<< HEAD
 | `APP_URL` | your final site URL, e.g. `https://metro-shoes.vercel.app` (set after the first deploy, then redeploy) |
-=======
-| `APP_URL` | your final site URL, e.g. `https://maison-sole.vercel.app` (set after the first deploy, then redeploy) |
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 | `FX_API_URL` | `https://open.er-api.com/v6/latest/GBP` |
 | `CRON_SECRET` | a long random string |
 | `POS_API_KEY` | a long random string (not `change-me-pos-key`) |

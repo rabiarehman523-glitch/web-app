@@ -11,11 +11,7 @@ export default function Footer() {
             <span className="brand" style={{ color: '#fff' }}><Logo /></span>
             <p className="sm mt-2" style={{ maxWidth: '36ch' }}>Ladies&rsquo; footwear, handbags and accessories for customers in Pakistan and the United Kingdom. One live stock record for our stores and this website.</p>
             <div className="mt-3 sm col" style={{ gap: '.4rem' }}>
-<<<<<<< HEAD
               <span className="row gap-2"><Mail size={15} aria-hidden="true" /> care@metroshoes.example</span>
-=======
-              <span className="row gap-2"><Mail size={15} aria-hidden="true" /> care@maisonsole.example</span>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
               <span className="row gap-2"><Phone size={15} aria-hidden="true" /> +92 42 111 000 111</span>
               <span className="row gap-2"><MapPin size={15} aria-hidden="true" /> Lahore · Karachi · Islamabad · Manchester</span>
             </div>
@@ -27,11 +23,7 @@ export default function Footer() {
           <nav aria-label="Help"><h4>Help</h4>
             <Link href="/about#delivery">Delivery &amp; payment</Link><Link href="/about#returns">Returns</Link><Link href="/about#size-guide">Size guide</Link><Link href="/about#privacy">Privacy &amp; security</Link></nav>
         </div>
-<<<<<<< HEAD
         <div className="footer-bottom"><span>© {new Date().getFullYear()} Metro Shoes. Prices include tax.</span></div>
-=======
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Maison Sole. Prices include tax.</span></div>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       </div>
     </footer>
   );

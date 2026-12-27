@@ -1,9 +1,5 @@
 -- =============================================================================
-<<<<<<< HEAD
 -- Metro Shoes - database schema (PostgreSQL 15+ / Supabase)
-=======
--- Maison Sole - database schema (PostgreSQL 15+ / Supabase)
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 -- Safe to run more than once. Run in the Supabase SQL editor, or let the app
 -- apply it automatically on first start (npm run db:setup does the same).
 -- All money columns are NUMERIC(12,2). Prices are stored in PKR (base currency);

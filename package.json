@@ -1,9 +1,8 @@
-
 {
-  "name": "maison-sole",
+  "name": "metro-shoes",
   "version": "1.0.0",
   "private": true,
-  "description": "Maison Sole e-commerce platform - Next.js + Supabase (PostgreSQL). Unit 22: Application Development.",
+  "description": "Metro Shoes e-commerce platform - Next.js + Supabase (PostgreSQL). Unit 22: Application Development.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

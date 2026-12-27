@@ -18,17 +18,11 @@ export default function ProductForm({ product, categories }: { product: P | null
   const [nv, setNv] = useState({ colour: "", size: "", material: "", openingStock: "0" }); const [vErr, setVErr] = useState<Record<string, string>>({}); const [vMsg, setVMsg] = useState("");
   const set = (k: string, val: any) => { setV((x) => ({ ...x, [k]: val })); setErrs((e) => ({ ...e, [k]: "" })); };
   const save = async (e: React.FormEvent) => {
-<<<<<<< HEAD
     e.preventDefault(); setErrs({}); setMsg("");
     if (!v.imageUrl.trim()) { setErrs({ imageUrl: "Enter the photo URL" }); setMsg("Please add a photo URL for this product."); return; }
     setBusy(true);
     try {
       const body = { ...v, pricePkr: Number(v.pricePkr), salePricePkr: v.salePricePkr === "" ? null : Number(v.salePricePkr), imageUrl: v.imageUrl.trim() };
-=======
-    e.preventDefault(); setBusy(true); setErrs({}); setMsg("");
-    try {
-      const body = { ...v, pricePkr: Number(v.pricePkr), salePricePkr: v.salePricePkr === "" ? null : Number(v.salePricePkr), imageUrl: v.imageUrl || null };
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       const r = await api<{ id: number }>(product ? `/api/staff/products/${product.id}` : "/api/staff/products", { method: product ? "PUT" : "POST", body });
       toast("Product saved", "ok");
       if (!product) router.push(`/admin/products/${r.id}`); else router.refresh();
@@ -52,11 +46,7 @@ export default function ProductForm({ product, categories }: { product: P | null
           <Field id="pf-sale" label="Sale price (PKR, optional)" error={errs.salePricePkr} hint="Replaces the price; sale items get no further discounts."><input id="pf-sale" className="input" inputMode="decimal" value={v.salePricePkr} onChange={(e) => set("salePricePkr", e.target.value.replace(/[^\d.]/g, ""))} /></Field>
           <div className="span-2"><Field id="pf-desc" label="Description" error={errs.description}><textarea id="pf-desc" className="input" value={v.description} onChange={(e) => set("description", e.target.value)} /></Field></div>
           <Field id="pf-mat" label="Material (optional)"><input id="pf-mat" className="input" value={v.material} onChange={(e) => set("material", e.target.value)} /></Field>
-<<<<<<< HEAD
           <Field id="pf-img" label="Photo URL (https)" error={errs.imageUrl} hint="Required. Paste the link of the product photo (must start with https://)"><input id="pf-img" className="input" type="url" required aria-required="true" placeholder="https://" value={v.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} /></Field>
-=======
-          <Field id="pf-img" label="Photo URL (optional, https)" error={errs.imageUrl} hint="Leave empty to use the downloaded or automatic real photo"><input id="pf-img" className="input" value={v.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} /></Field>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
           <label className="check span-2"><input type="checkbox" checked={v.isReturnable} onChange={(e) => set("isReturnable", e.target.checked)} /> Can be returned (untick for pierced jewellery)</label>
         </div>
         <button className="btn btn-dark mt-3" disabled={busy}>{busy && <span className="spinner" />} {product ? "Save changes" : "Create product (saved as hidden)"}</button>

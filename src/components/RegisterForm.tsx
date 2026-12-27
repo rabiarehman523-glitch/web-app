@@ -42,11 +42,7 @@ export default function RegisterForm({ next }: { next: string }) {
       <Field id="mobile" label="Mobile number" error={errs.mobile} hint={v.region === "UK" ? "+44 followed by 10 digits starting with 7" : "+92 followed by 10 digits starting with 3"}><input id="mobile" className="input" type="tel" inputMode="tel" autoComplete="tel" placeholder={v.region === "UK" ? "+44 7700 900123" : "+92 300 1234567"} value={v.mobile} onChange={(e) => set("mobile", e.target.value)} onBlur={blurMobile} /></Field>
       <PasswordField id="password" label="Password" value={v.password} onChange={(x) => set("password", x)} error={errs.password} meter autoComplete="new-password" />
       <PasswordField id="confirm" label="Confirm password" value={v.confirm} onChange={(x) => set("confirm", x)} error={errs.confirm} autoComplete="new-password" />
-<<<<<<< HEAD
       <div className={`field${errs.terms ? " invalid" : ""}`}><label className="check"><input type="checkbox" checked={v.terms} onChange={(e) => set("terms", e.target.checked)} /> <span>I agree to the terms of sale and the <Link className="link" href="/about#privacy">privacy notice</Link>. I understand Metro Shoes will contact me to confirm orders.</span></label>{errs.terms && <div className="err">{errs.terms}</div>}</div>
-=======
-      <div className={`field${errs.terms ? " invalid" : ""}`}><label className="check"><input type="checkbox" checked={v.terms} onChange={(e) => set("terms", e.target.checked)} /> <span>I agree to the terms of sale and the <Link className="link" href="/about#privacy">privacy notice</Link>. I understand Maison Sole will contact me to confirm orders.</span></label>{errs.terms && <div className="err">{errs.terms}</div>}</div>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       <button className="btn btn-dark btn-lg btn-block" disabled={busy}>{busy && <span className="spinner" />} Create account</button>
       <p className="sm center-text">Already registered? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link">Sign in</Link></p>
     </form>

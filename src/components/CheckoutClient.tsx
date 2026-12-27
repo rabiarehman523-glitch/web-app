@@ -17,11 +17,7 @@ interface Quote { view: CartView; session: { id: string; currency: "PKR" | "GBP"
 
 export default function CheckoutClient({ user, addresses: initial }: { user: { fullName: string; mobile: string; region: "PK" | "UK"; emailVerified: boolean }; addresses: Addr[] }) {
   const router = useRouter();
-<<<<<<< HEAD
   const { toast, setCount, syncCurrency, curTick } = useApp();
-=======
-  const { toast, setCount } = useApp();
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const [addresses, setAddresses] = useState(initial);
   const [addrId, setAddrId] = useState<number | null>(initial.find((a) => a.is_default)?.id ?? initial[0]?.id ?? null);
   const [adding, setAdding] = useState(initial.length === 0);
@@ -50,10 +46,7 @@ export default function CheckoutClient({ user, addresses: initial }: { user: { f
       if (!q.payment.cod && method === "cod") setMethod("card");
       if (q.country === "UK" && method !== "card") setMethod("card");
       setQuote(q); setErr(null);
-<<<<<<< HEAD
       syncCurrency(q.session.currency); // header and every price on the page follow the currency this order is quoted in
-=======
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       if (q.emailVerified) setVerified(true);
       if (q.view.promo?.error) { setPromo(""); toast(`Promo removed: ${q.view.promo.error}`, "err"); }
       backupCart(q.view.lines.map((l) => ({ variantId: l.variantId, qty: l.qty, priceSeenPkr: l.salePkr ?? l.pricePkr })));
@@ -62,15 +55,9 @@ export default function CheckoutClient({ user, addresses: initial }: { user: { f
       setErr({ msg: e instanceof ApiError ? e.message : "Could not price your order", code: e instanceof ApiError ? e.code : undefined });
     }
     setLoading(false);
-<<<<<<< HEAD
   }, [addrId, method, toast, syncCurrency]);
 
   useEffect(() => { void requote(); }, [requote, curTick]);
-=======
-  }, [addrId, method, toast]);
-
-  useEffect(() => { void requote(); }, [requote]);
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
   const saveAddress = async (v: AddressValues) => {
     setAddrBusy(true); setAddrErr({});

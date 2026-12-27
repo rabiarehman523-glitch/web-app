@@ -10,13 +10,7 @@ import { fmt } from "@/lib/money";
 import { getRules } from "@/lib/rules";
 
 export default async function Home() {
-<<<<<<< HEAD
   const [ctx, rules, d] = await Promise.all([getPriceCtx(), getRules(), db()]);
-=======
-  const ctx = await getPriceCtx();
-  const rules = await getRules();
-  const d = await db();
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const [best, fresh, counts] = await Promise.all([
     listProducts({ sort: "best", limit: 8, inStock: true }, ctx),
     listProducts({ sort: "new", limit: 4, inStock: true }, ctx),
@@ -63,11 +57,7 @@ export default async function Home() {
         <div className="cat-grid">
           {cats.map((c) => (
             <Link key={c.slug} href={`/shop?category=${c.slug}`} className="cat-tile" aria-label={`Shop ${c.name}`}>
-<<<<<<< HEAD
               <div className="art"><ProductImage thumb imageUrl={c.photo} sub={c.art.sub} name={c.art.name} colour={c.art.colour} seed={c.slug} /></div>
-=======
-              <div className="art"><ProductImage imageUrl={c.photo} sub={c.art.sub} name={c.art.name} colour={c.art.colour} seed={c.slug} /></div>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
               <div className="cat-body"><h3>{c.name}</h3><span>{c.sub}</span></div>
             </Link>
           ))}

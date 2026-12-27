@@ -20,16 +20,12 @@ const nextConfig = {
   // PGlite (embedded Postgres used when DATABASE_URL is not set) and pg must not be bundled.
   serverExternalPackages: ['@electric-sql/pglite', 'pg'],
   async headers() {
-<<<<<<< HEAD
     return [
       { source: '/:path*', headers: securityHeaders },
       // product photos and logos are static files: let browsers and the CDN keep them
       { source: '/products/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
       { source: '/:file(logo.svg|logo-mark.svg)', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] },
     ];
-=======
-    return [{ source: '/:path*', headers: securityHeaders }];
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   },
 };
 

@@ -18,11 +18,7 @@ export default async function About() {
     <>
       <Crumbs items={[{ href: "/", label: "Home" }, { label: "About & help" }]} />
       <section className="section-sm"><div className="container" style={{ maxWidth: 900 }}>
-<<<<<<< HEAD
         <h1 className="h1 mb-1">About Metro Shoes</h1>
-=======
-        <h1 className="h1 mb-1">About Maison Sole</h1>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         <p className="lg muted mb-4">A fashion retailer selling ladies&rsquo; footwear, handbags and accessories from high-street stores in Pakistan, now shipping to the United Kingdom.</p>
 
         <div className="card mb-3" id="how-it-works"><h2 className="h3 mb-2">How ordering works</h2>
@@ -59,15 +55,9 @@ export default async function About() {
         <div className="card mb-3" id="size-guide"><h2 className="h3 mb-2">Size guide</h2><div className="grid g-sm-2"><div><h3 className="h4 mb-1">Shoes</h3><SizeGuide /></div><div><h3 className="h4 mb-1">Belts</h3><SizeGuide belts /></div></div></div>
 
         <div className="card mb-3" id="privacy"><h2 className="h3 mb-2">Privacy &amp; security</h2>
-<<<<<<< HEAD
           <p className="sm muted">Passwords are stored hashed. We never store card numbers or security codes &mdash; only a payment-gateway token and the last four digits. Your contact details, addresses, orders and wishlist are used to fulfil your orders and are never sold. UK customers have rights under UK GDPR, including access and deletion; contact care@metroshoes.example.</p></div>
 
         <div className="card"><h2 className="h3 mb-2">Contact</h2><p className="sm">Email care@metroshoes.example · Phone +92 42 111 000 111 (Mon–Sat, 10am–8pm PKT) · <Link className="link" href="/track-order">Track an order</Link></p></div>
-=======
-          <p className="sm muted">Passwords are stored hashed. We never store card numbers or security codes &mdash; only a payment-gateway token and the last four digits. Your contact details, addresses, orders and wishlist are used to fulfil your orders and are never sold. UK customers have rights under UK GDPR, including access and deletion; contact care@maisonsole.example.</p></div>
-
-        <div className="card"><h2 className="h3 mb-2">Contact</h2><p className="sm">Email care@maisonsole.example · Phone +92 42 111 000 111 (Mon–Sat, 10am–8pm PKT) · <Link className="link" href="/track-order">Track an order</Link></p></div>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       </div></section>
     </>
   );

@@ -29,11 +29,7 @@ export default function LoginForm({ next }: { next: string }) {
       <PasswordField id="password" value={pw} onChange={setPw} error={errs.password} />
       <div className="row between wrap"><span className="xs muted">5 failed attempts lock the account for 15 minutes.</span><Link href="/forgot-password" className="link sm">Forgot password?</Link></div>
       <button className="btn btn-dark btn-lg btn-block" disabled={busy}>{busy && <span className="spinner" />} Sign in</button>
-<<<<<<< HEAD
       <p className="sm center-text">New to Metro Shoes? <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link">Create an account</Link></p>
-=======
-      <p className="sm center-text">New to Maison Sole? <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="link">Create an account</Link></p>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     </form>
   );
 }

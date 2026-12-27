@@ -3,12 +3,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { useApp } from './AppProvider';
-<<<<<<< HEAD
 import { StockText } from './ui';
 import { PkrPrice } from './Money';
-=======
-import { Price, StockText } from './ui';
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 import { ProductImage } from './ProductImage';
 import type { ProductCardDTO } from '@/lib/catalogue';
 import { stockInfo } from '@/lib/stockinfo';
@@ -42,18 +38,10 @@ export function ProductCard({ p, available, priority }: { p: ProductCardDTO; ava
   const st = stockInfo(available);
   const href = `/product/${p.slug}`;
   const firstColour = p.colours[0];
-<<<<<<< HEAD
   return (
     <article className={`p-card${st.state === 'out' ? ' is-out' : ''}`}>
       <div className="p-media">
         <ProductImage sub={p.subSlug} name={p.name} colour={firstColour?.hex ?? '#888'} seed={p.code} imageUrl={p.imageUrl} thumb priority={priority} />
-=======
-  void priority;
-  return (
-    <article className={`p-card${st.state === 'out' ? ' is-out' : ''}`}>
-      <div className="p-media">
-        <ProductImage sub={p.subSlug} name={p.name} colour={firstColour?.hex ?? '#888'} seed={p.code} imageUrl={p.imageUrl} />
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         <div className="p-badges">
           {p.sale != null && <span className="badge sale">Sale</span>}
           {p.isNew && <span className="badge new">New</span>}
@@ -68,20 +56,12 @@ export function ProductCard({ p, available, priority }: { p: ProductCardDTO; ava
       </div>
       <div className="p-body">
         <span className="p-cat">{p.subName}</span>
-<<<<<<< HEAD
         <h3 className="p-title"><Link href={href} prefetch={false}>{p.name}</Link></h3>
-=======
-        <h3 className="p-title"><Link href={href}>{p.name}</Link></h3>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         <div className="dots" aria-label={`${p.colours.length} colour${p.colours.length === 1 ? '' : 's'}`}>
           {p.colours.slice(0, 5).map((c) => <span key={c.name} className="dot" style={{ background: c.hex }} title={c.name} />)}
           {p.colours.length > 5 && <span className="xs muted">+{p.colours.length - 5}</span>}
         </div>
-<<<<<<< HEAD
         <PkrPrice pricePkr={p.pricePkr} salePkr={p.salePkr} />
-=======
-        <Price price={p.price} sale={p.sale} currency={p.currency} />
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         <StockText available={available} />
       </div>
     </article>

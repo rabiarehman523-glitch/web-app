@@ -1,16 +1,8 @@
-<<<<<<< HEAD
 # Metro Shoes — E-commerce platform (Next.js + PostgreSQL/Supabase)
 
 Unit 22: Application Development · Business application for Metro Shoes (Pakistan & UK).
 
 > **Name note:** the application brand is **Metro Shoes** (logo: an "m" made of two arches). The Unit 22 brief calls its fictional client "Metro Shoes"; the order-number format `MS-YYYYMMDD-NNNN` and product codes `MS-…` required by the brief are kept, and conveniently match the new initials. Demo staff e-mails use `@metroshoes.pk`; a database created with the older `@maisonsole.pk` staff addresses is renamed automatically once on first start (no need to delete `.data`).
-=======
-# Maison Sole — E-commerce platform (Next.js + PostgreSQL/Supabase)
-
-Unit 22: Application Development · Business application for Maison Sole (Pakistan & UK).
-
-> **Name note:** the application brand is **Maison Sole** (logo: an "m" made of two arches). The Unit 22 brief calls its fictional client "Metro Shoes"; the order-number format `MS-YYYYMMDD-NNNN` and product codes `MS-…` required by the brief are kept, and conveniently match the new initials. Demo e-mails now use `@maisonsole.pk`. **If you ran an older version in the same folder, delete the `.data` folder once so the database is re-created with the new names.**
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
 A complete web application with the three connected parts required by the brief:
 
@@ -41,15 +33,9 @@ These accounts are **not shown anywhere on the website** - type the email and pa
 | Customer (Silver tier, Pakistan) | ayesha@example.com | Customer@123 |
 | Customer (Gold tier, Pakistan) | sana@example.com | Customer@123 |
 | Customer (UK, GBP) | emma@example.co.uk | Customer@123 |
-<<<<<<< HEAD
 | Order Handler | handler@metroshoes.pk | Handler@123 |
 | Warehouse / Dispatch | warehouse@metroshoes.pk | Warehouse@123 |
 | Administrator | admin@metroshoes.pk | Admin@12345 |
-=======
-| Order Handler | handler@maisonsole.pk | Handler@123 |
-| Warehouse / Dispatch | warehouse@maisonsole.pk | Warehouse@123 |
-| Administrator | admin@maisonsole.pk | Admin@12345 |
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
 Staff sign in at the same `/login` page and land on `/admin`.
 
@@ -107,10 +93,7 @@ New monogram logo (rounded "M" over a terracotta sole curve) + two-weight wordma
 | `npm test` | 61 unit + integration tests (pricing, payments sandbox, FX fallback, shop URLs, photos, order lifecycle on a real PostgreSQL engine) |
 | `npm run e2e` | 71-check HTTP test of a running server (`BASE_URL=http://localhost:3000`; start the server with `POS_API_KEY=change-me-pos-key` to include the POS checks) |
 | `node tests/ui/crawl.cjs` | Real-browser crawl of every page (guest, customer, staff) at 390 px and 1366 px; see `tests/ui/README.md` |
-<<<<<<< HEAD
 | `node tests/ui/change-requests.cjs` | 23 real-browser checks of the review change requests (brand, card size, small photos, guest favourites, instant currency, photo URL, admin-only delete); app must be running, set `BASE` |
-=======
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 | `npm run images:fetch` | **Downloads free photos for every product** (Pexels or Unsplash free API key; see below) |
 | `npm run images:list` / `images:import -- photos.csv` | Product photo checklist / download from your own CSV of URLs |
 | `npm run db:setup` / `db:reset` | Create/seed or wipe the database |

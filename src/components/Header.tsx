@@ -18,11 +18,7 @@ const LINKS = [
 ];
 
 function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
-<<<<<<< HEAD
   const { user, cartCount, currency, setCurrency, signOut, wishlist, money } = useApp();
-=======
-  const { user, cartCount, currency, setCurrency, signOut, wishlist } = useApp();
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const path = usePathname();
   const sp = useSearchParams();
   const [menu, setMenu] = useState(false);
@@ -42,7 +38,6 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
     window.addEventListener('keydown', esc); return () => window.removeEventListener('keydown', esc);
   }, [menu, search]);
   useEffect(() => {
-<<<<<<< HEAD
     if (q.trim().length < 2) { setResults([]); setSearching(false); return; }
     setSearching(true);
     const ctl = new AbortController();
@@ -54,15 +49,6 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
       } catch (e) { if (!ctl.signal.aborted) { setResults([]); setSearching(false); } }
     }, 250);
     return () => { clearTimeout(t); ctl.abort(); };
-=======
-    if (q.trim().length < 2) { setResults([]); return; }
-    setSearching(true);
-    const t = setTimeout(async () => {
-      try { const r = await fetch(`/api/search?q=${encodeURIComponent(q.trim())}`); const d = await r.json(); setResults(d.items ?? []); (window as any).__cur = d.currency; } catch { setResults([]); }
-      setSearching(false);
-    }, 250);
-    return () => clearTimeout(t);
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   }, [q]);
 
   const cur = (path: string) => (path === '/' ? { href: '/', label: 'Home' } : null);
@@ -86,11 +72,7 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
       <header className="nav-shell">
         <div className="container nav-in">
           <button type="button" className="icon-btn menu-toggle" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}><Menu size={22} /></button>
-<<<<<<< HEAD
           <Link href="/" className="brand" aria-label="Metro Shoes home"><Logo tagline="Pakistan · UK" /></Link>
-=======
-          <Link href="/" className="brand" aria-label="Maison Sole home"><Logo tagline="Pakistan · UK" /></Link>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
           <nav aria-label="Main"><ul className="nav-links">
             {LINKS.map((l) => <li key={l.label}><Link href={l.href} aria-current={l.match(path, sp) ? 'page' : undefined}>{l.label}</Link></li>)}
           </ul></nav>
@@ -103,11 +85,7 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
                 : <span className="cur-pill hide-sm" title="Your region sets your currency">{currency === 'GBP' ? '£ GBP' : 'Rs PKR'}</span>
             )}
             <button type="button" className="icon-btn" aria-label="Search" onClick={() => setSearch(true)}><Search size={20} /></button>
-<<<<<<< HEAD
             {isCustomerOrGuest && <Link href={user ? '/account?tab=wishlist' : '/wishlist'} className="icon-btn hide-sm" aria-label={`Wishlist (${wishlist.length} items)`}><Heart size={20} />{wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}</Link>}
-=======
-            {isCustomerOrGuest && user && <Link href="/account?tab=wishlist" className="icon-btn hide-sm" aria-label={`Wishlist (${wishlist.length} items)`}><Heart size={20} />{wishlist.length > 0 && <span className="badge-count">{wishlist.length}</span>}</Link>}
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
             <Link href={user ? (isStaff ? '/admin' : '/account') : '/login'} className="icon-btn hide-sm" aria-label={user ? 'Your account' : 'Sign in'}><User size={20} /></Link>
             {isCustomerOrGuest && <Link href="/cart" className="icon-btn" aria-label={`Shopping bag, ${cartCount} item${cartCount === 1 ? '' : 's'}`}><ShoppingBag size={20} />{cartCount > 0 && <span className="badge-count">{cartCount}</span>}</Link>}
           </div>
@@ -124,11 +102,7 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
             <>
               <Link href={isStaff ? '/admin' : '/account'} className="d-link">{isStaff ? 'Staff dashboard' : 'My account'}<ChevronRight size={16} aria-hidden="true" /></Link>
               {!isStaff && <Link href="/track-order" className="d-link">Track an order<ChevronRight size={16} aria-hidden="true" /></Link>}
-<<<<<<< HEAD
               {!isStaff && <Link href={user ? '/account?tab=wishlist' : '/wishlist'} className="d-link">Wishlist ({wishlist.length})<ChevronRight size={16} aria-hidden="true" /></Link>}
-=======
-              {!isStaff && <Link href="/account?tab=wishlist" className="d-link">Wishlist ({wishlist.length})<ChevronRight size={16} aria-hidden="true" /></Link>}
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
             </>
           ) : (
             <><Link href="/login" className="d-link">Sign in<ChevronRight size={16} aria-hidden="true" /></Link><Link href="/register" className="d-link">Create account<ChevronRight size={16} aria-hidden="true" /></Link></>
@@ -156,15 +130,9 @@ function HeaderInner({ freeFrom }: { freeFrom: { PKR: number; GBP: number } }) {
             {!searching && q.trim().length >= 2 && results.length === 0 && <p className="muted sm">No matches for “{q}”. Try “heels”, “tote” or “belt”.</p>}
             {results.map((r) => (
               <Link key={r.id} href={`/product/${r.slug}`} className="search-result">
-<<<<<<< HEAD
                 <span className="search-thumb"><ProductImage thumb sub={r.subSlug} name={r.name} colour={r.colour} seed={r.name} imageUrl={r.imageUrl} /></span>
                 <span className="grow"><span className="bold">{r.name}</span><br /><span className="xs muted">{r.sub} · {r.available > 0 ? (r.available <= 5 ? `Only ${r.available} left` : 'In stock') : 'Out of stock'}</span></span>
                 <span className="bold nowrap">{fmt(money(r.pricePkr ?? r.price), currency)}</span>
-=======
-                <span className="search-thumb"><ProductImage sub={r.subSlug} name={r.name} colour={r.colour} seed={r.name} imageUrl={r.imageUrl} /></span>
-                <span className="grow"><span className="bold">{r.name}</span><br /><span className="xs muted">{r.sub} · {r.available > 0 ? (r.available <= 5 ? `Only ${r.available} left` : 'In stock') : 'Out of stock'}</span></span>
-                <span className="bold nowrap">{fmt(r.price, currency)}</span>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
               </Link>
             ))}
             {q.trim().length >= 2 && results.length > 0 && <Link href={`/shop?q=${encodeURIComponent(q.trim())}`} className="link-arrow mt-2">See all results <ChevronRight size={14} /></Link>}

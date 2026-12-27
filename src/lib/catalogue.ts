@@ -113,7 +113,6 @@ export interface ProductDetailDTO extends Omit<ProductCardDTO, 'colours' | 'size
 /** Looked up once per page render (the page and its metadata both need it). */
 export const getProduct = cache(async function getProduct(slug: string, ctx: PriceCtx): Promise<ProductDetailDTO | null> {
   const d = await db();
-<<<<<<< HEAD
   const [pr, vr] = await Promise.all([
     d.query<any>(
       `select p.*, c.slug cat_slug, c.name cat_name, s.slug sub_slug, s.name sub_name
@@ -127,15 +126,6 @@ export const getProduct = cache(async function getProduct(slug: string, ctx: Pri
   const p = pr.rows[0];
   if (!p) return null;
   const vs = vr.rows;
-=======
-  const p = (await d.query<any>(
-    `select p.*, c.slug cat_slug, c.name cat_name, s.slug sub_slug, s.name sub_name
-     from products p join categories c on c.id = p.category_id join subcategories s on s.id = p.subcategory_id
-     where p.slug = $1 and p.status = 'active'`, [slug])).rows[0];
-  if (!p) return null;
-  const vs = (await d.query<any>(
-    `select id, sku, size, colour, colour_hex, material, stock_on_hand, stock_reserved from variants where product_id = $1 and status = 'active' order by id`, [p.id])).rows;
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const variants: VariantDTO[] = vs.map((v) => ({
     id: v.id, sku: v.sku, size: v.size, colour: v.colour, colourHex: v.colour_hex, material: v.material,
     available: Math.max(0, v.stock_on_hand - v.stock_reserved),

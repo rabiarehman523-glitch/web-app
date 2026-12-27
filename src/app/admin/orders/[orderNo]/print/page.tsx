@@ -18,11 +18,7 @@ export default async function Print({ params }: { params: Promise<{ orderNo: str
     <div className="print-page">
       <PrintBar orderNo={o.order_no} />
       <section>
-<<<<<<< HEAD
         <div className="row between top"><div><h1 style={{ fontSize: 22 }}>Tax invoice</h1><p>Metro Shoes (Pvt) Ltd · care@metroshoes.example</p></div><div style={{ textAlign: "right" }}><strong className="mono">{o.order_no}</strong><br />Placed {fmtDate(o.placed_at)}<br />Currency: {c}</div></div>
-=======
-        <div className="row between top"><div><h1 style={{ fontSize: 22 }}>Tax invoice</h1><p>Maison Sole (Pvt) Ltd · care@maisonsole.example</p></div><div style={{ textAlign: "right" }}><strong className="mono">{o.order_no}</strong><br />Placed {fmtDate(o.placed_at)}<br />Currency: {c}</div></div>
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         <hr style={{ margin: "12px 0" }} />
         <p><strong>Bill / deliver to</strong><br />{a.recipientName}<br />{a.line1}{a.line2 ? `, ${a.line2}` : ""}<br />{a.city}{a.province ? `, ${a.province}` : ""} {a.postcode}<br />{countryName(a.country)} · {a.phone}</p>
         <table style={{ width: "100%", margin: "14px 0", borderCollapse: "collapse" }}><thead><tr style={{ borderBottom: "2px solid #000", textAlign: "left" }}><th>Item</th><th>SKU</th><th style={{ textAlign: "right" }}>Qty</th><th style={{ textAlign: "right" }}>Unit</th><th style={{ textAlign: "right" }}>Total</th></tr></thead>

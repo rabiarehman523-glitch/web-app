@@ -23,11 +23,7 @@ function secret(): Uint8Array {
   if (process.env.NODE_ENV === 'production' && (!s || s.length < 32 || s.startsWith('change-me'))) {
     throw new Error('SESSION_SECRET must be set to a long random value in production');
   }
-<<<<<<< HEAD
   return new TextEncoder().encode(s || 'dev-only-secret-metro-shoes-please-change-0123456789');
-=======
-  return new TextEncoder().encode(s || 'dev-only-secret-maison-sole-please-change-0123456789');
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 }
 
 export const hashPassword = (pw: string) => bcrypt.hash(pw, 10);
