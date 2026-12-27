@@ -1,15 +1,9 @@
+
 {
-<<<<<<< HEAD
-  "name": "metro-shoes",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Metro Shoes e-commerce platform - Next.js + Supabase (PostgreSQL). Unit 22: Application Development.",
-=======
   "name": "maison-sole",
   "version": "1.0.0",
   "private": true,
   "description": "Maison Sole e-commerce platform - Next.js + Supabase (PostgreSQL). Unit 22: Application Development.",
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,12 +14,8 @@
     "e2e": "tsx scripts/e2e.ts",
     "images:import": "tsx scripts/import-photos.ts",
     "images:list": "tsx scripts/import-photos.ts --list",
-<<<<<<< HEAD
     "images:fetch": "tsx scripts/fetch-photos.ts",
     "images:thumbs": "node scripts/make-thumbs.mjs"
-=======
-    "images:fetch": "tsx scripts/fetch-photos.ts"
->>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
