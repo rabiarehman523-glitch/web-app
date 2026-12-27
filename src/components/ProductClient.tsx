@@ -3,7 +3,11 @@ import { useEffect, useMemo, useState } from "react";
 import { Heart, Minus, Plus, Ruler, ChevronDown, X, ShoppingBag } from "lucide-react";
 import { useApp } from "./AppProvider";
 import { ProductImage } from "./ProductImage";
+<<<<<<< HEAD
 import { PkrPrice, usePkrFmt } from "./Money";
+=======
+import { Price } from "./ui";
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 import SizeGuide from "./SizeGuide";
 import ProductGrid from "./ProductGrid";
 import { stockInfo } from "@/lib/stockinfo";
@@ -14,7 +18,10 @@ interface Rules { returnDays: number; confirmHours: number; maxQty: number; low:
 
 export default function ProductClient({ p, rules }: { p: ProductDetailDTO; rules: Rules }) {
   const { addToCart, wishlist, toggleWish, user } = useApp();
+<<<<<<< HEAD
   const fmtPkr = usePkrFmt();
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const colours = useMemo(() => { const m = new Map<string, string>(); p.variants.forEach((v) => m.set(v.colour, v.colourHex)); return [...m].map(([name, hex]) => ({ name, hex })); }, [p.variants]);
   const [live, setLive] = useState<Record<number, number>>({});
   const avail = (id: number, base: number) => live[id] ?? base;
@@ -68,11 +75,19 @@ export default function ProductClient({ p, rules }: { p: ProductDetailDTO; rules
       <div className="pd">
         <div>
           <div className="gallery-main">
+<<<<<<< HEAD
             <ProductImage priority sub={p.subSlug} name={p.name} colour={hex} seed={p.code} view={view} imageUrl={p.images[view] ?? p.imageUrl} label={`${p.name} in ${colour}`} />
             <div className="p-badges" style={{ top: "1rem", left: "1rem" }}>{p.sale != null && <span className="badge sale">Sale</span>}{p.isNew && <span className="badge new">New</span>}</div>
           </div>
           <div className="thumbs" role="group" aria-label="Product views">
             {([0, 1, 2] as const).map((v) => <button key={v} type="button" className="thumb" aria-pressed={view === v} aria-label={["Main view", "Close-up", "Styled view"][v]} onClick={() => setView(v)}><ProductImage thumb sub={p.subSlug} name={p.name} colour={hex} seed={p.code} view={v} imageUrl={p.images[v] ?? p.imageUrl} /></button>)}
+=======
+            <ProductImage sub={p.subSlug} name={p.name} colour={hex} seed={p.code} view={view} imageUrl={p.images[view] ?? p.imageUrl} label={`${p.name} in ${colour}`} />
+            <div className="p-badges" style={{ top: "1rem", left: "1rem" }}>{p.sale != null && <span className="badge sale">Sale</span>}{p.isNew && <span className="badge new">New</span>}</div>
+          </div>
+          <div className="thumbs" role="group" aria-label="Product views">
+            {([0, 1, 2] as const).map((v) => <button key={v} type="button" className="thumb" aria-pressed={view === v} aria-label={["Main view", "Close-up", "Styled view"][v]} onClick={() => setView(v)}><ProductImage sub={p.subSlug} name={p.name} colour={hex} seed={p.code} view={v} imageUrl={p.images[v] ?? p.imageUrl} /></button>)}
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
           </div>
         </div>
 
@@ -80,7 +95,11 @@ export default function ProductClient({ p, rules }: { p: ProductDetailDTO; rules
           <span className="eyebrow">{p.categoryName} · {p.subName}</span>
           <h1 className="h1 mt-1">{p.name}</h1>
           <p className="xs muted mt-1">Code {p.code}</p>
+<<<<<<< HEAD
           <div className="pd-price"><PkrPrice size="lg" pricePkr={p.pricePkr} salePkr={p.salePkr} />{p.sale != null && <span className="badge sale">Save {Math.round((1 - p.sale / p.price) * 100)}%</span>}</div>
+=======
+          <div className="pd-price"><Price size="lg" price={p.price} sale={p.sale} currency={p.currency} />{p.sale != null && <span className="badge sale">Save {Math.round((1 - p.sale / p.price) * 100)}%</span>}</div>
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
           <p className="muted">{p.description}</p>
           {p.sale != null && <p className="xs muted mt-1">Sale items are not eligible for promo codes, bundle or loyalty discounts.</p>}
 
@@ -119,7 +138,11 @@ export default function ProductClient({ p, rules }: { p: ProductDetailDTO; rules
                 <button type="button" aria-label="Increase quantity" disabled={!ready || qty >= maxBuy} onClick={() => setQty((q) => q + 1)}><Plus size={16} /></button>
               </div>
               <button type="button" className="btn btn-dark btn-lg grow nowrap" onClick={add} disabled={busy || (ready && vAvail <= 0) || totalAvail === 0} aria-describedby="add-hint">
+<<<<<<< HEAD
                 {busy ? <span className="spinner" /> : <ShoppingBag size={18} />} {ready && vAvail <= 0 ? "Out of stock" : "Add to bag"}<span className="hide-sm">&nbsp;· {fmtPkr(p.salePkr ?? p.pricePkr, qty)}</span>
+=======
+                {busy ? <span className="spinner" /> : <ShoppingBag size={18} />} {ready && vAvail <= 0 ? "Out of stock" : "Add to bag"}<span className="hide-sm">&nbsp;· {fmt((p.sale ?? p.price) * qty, p.currency)}</span>
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
               </button>
               {(user?.role ?? "customer") === "customer" && <button type="button" className="icon-btn bordered" aria-pressed={wished} aria-label={wished ? "Remove from wishlist" : "Add to wishlist"} onClick={() => toggleWish(p.id)}><Heart size={20} fill={wished ? "var(--accent)" : "none"} color={wished ? "var(--accent)" : undefined} /></button>}
             </div>

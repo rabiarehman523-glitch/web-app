@@ -2,7 +2,11 @@
  * Real product photos. Resolution order for every product (first match wins):
  *   1. products.image_url set by staff in Admin -> Products ("Photo URL")
  *   2. files you drop into  public/products/<CODE>.jpg  (+ optional <CODE>-2.jpg, <CODE>-3.jpg for the gallery)
+<<<<<<< HEAD
  *   3. the photos from the original Metro Shoes prototype, for the product types they actually show
+=======
+ *   3. the photos from the original Maison Sole prototype, for the product types they actually show
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
  *      (heels, sneakers, tote and shoulder bags). Set PRODUCT_PHOTOS=off to disable.
  *   4. nothing -> the browser loads a keyword-matched real photo (see photoUrls.ts); a neutral placeholder only if that also fails.
  * Server-only (reads the file system).

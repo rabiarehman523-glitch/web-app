@@ -1,6 +1,10 @@
 /**
  * npm run db:setup   - create the schema and load demo data (safe to repeat)
+<<<<<<< HEAD
  * npm run db:reset   - wipe the Metro Shoes tables and start again
+=======
+ * npm run db:reset   - wipe the Maison Sole tables and start again
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +28,11 @@ async function main() {
     if (process.env.DATABASE_URL) {
       const d = await getRawDb();
       for (const t of TABLES) await d.query(`drop table if exists public.${t} cascade`);
+<<<<<<< HEAD
       console.log('Dropped Metro Shoes tables.');
+=======
+      console.log('Dropped Maison Sole tables.');
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     } else {
       fs.rmSync(path.join(process.cwd(), '.data'), { recursive: true, force: true });
       console.log('Removed local database (.data).');

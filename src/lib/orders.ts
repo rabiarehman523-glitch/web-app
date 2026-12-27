@@ -76,7 +76,11 @@ const itemsOf = async (q: Queryable, orderId: number) =>
   (await q.query<OrderRow>(`select * from order_items where order_id = $1 order by id`, [orderId])).rows;
 
 function statusMessage(o: OrderRow, to: OrderStatus, extra?: string) {
+<<<<<<< HEAD
   return `Metro Shoes order ${o.order_no}: ${CUSTOMER_TEXT[to]}.${extra ? ' ' + extra : ''}`;
+=======
+  return `Maison Sole order ${o.order_no}: ${CUSTOMER_TEXT[to]}.${extra ? ' ' + extra : ''}`;
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 }
 
 async function setStatus(q: Queryable, o: OrderRow, to: OrderStatus, actor: Actor, note: string | null, set: Record<string, unknown> = {}, extraMsg?: string) {
@@ -203,7 +207,11 @@ export async function placeOrder(user: SessionUser, input: PlaceInput): Promise<
     for (const l of lines) await moveStock(q, rules.lowStockThreshold, { variantId: l.variantId, dOnHand: 0, dReserved: l.qty, event: 'order_placed', reason: 'Order placed', orderNo: no, actor: SYSTEM });
     if (card) await paymentEvent(q, order, 'authorised', pricing.total, SYSTEM, card.reference);
     if (promo) await q.query(`insert into promo_redemptions(promo_id,user_id,order_id) values ($1,$2,$3)`, [promo.id, user.id, id]);
+<<<<<<< HEAD
     const bank = input.paymentMethod === 'bank_transfer' ? ` Please transfer ${fmt(pricing.total, currency)} within ${rules.bankTransferHours} hours to Metro Shoes (Pvt) Ltd, IBAN PK00 METR 0000 0000 1234 5678 (reference ${no}) or the order is cancelled automatically.` : '';
+=======
+    const bank = input.paymentMethod === 'bank_transfer' ? ` Please transfer ${fmt(pricing.total, currency)} within ${rules.bankTransferHours} hours to Maison Sole (Pvt) Ltd, IBAN PK00 METR 0000 0000 1234 5678 (reference ${no}) or the order is cancelled automatically.` : '';
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     await notifyCustomer(q, { userId: user.id, email: user.email, mobile: user.mobile, orderNo: no,
       subject: `We received your order ${no}`,
       body: `Thank you! Order ${no} for ${fmt(pricing.total, currency)} is awaiting confirmation. One of our team will contact you within ${confirmHours} hours to confirm it before we start processing.${bank}` });
@@ -344,7 +352,11 @@ export async function cancelByCustomer(user: SessionUser, orderNo: string, reaso
     const o = await lockOrder(q, orderNo);
     if (o.user_id !== user.id) throw new HttpError(404, 'Order not found');
     if (!CUSTOMER_CANCELLABLE.includes(o.status)) {
+<<<<<<< HEAD
       throw new HttpError(409, 'This order is already being prepared or has been dispatched, so it can no longer be cancelled online. Please contact Metro Shoes and we will help.');
+=======
+      throw new HttpError(409, 'This order is already being prepared or has been dispatched, so it can no longer be cancelled online. Please contact Maison Sole and we will help.');
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     }
     await cancelTx(q, o, rules, { id: user.id, label: `${user.fullName} (customer)` }, reason || 'Cancelled by customer', 'customer');
   });

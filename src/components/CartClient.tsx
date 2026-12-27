@@ -1,5 +1,9 @@
 "use client";
+<<<<<<< HEAD
 import { useCallback, useEffect, useRef, useState } from "react";
+=======
+import { useCallback, useEffect, useState } from "react";
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 import Link from "next/link";
 import { Minus, Plus, Trash2, ShoppingBag, Tag, AlertTriangle, RotateCcw, Lock } from "lucide-react";
 import { useApp } from "./AppProvider";
@@ -13,7 +17,11 @@ import type { CartView } from "@/lib/cart";
 import type { ProductCardDTO } from "@/lib/catalogue";
 
 export default function CartClient() {
+<<<<<<< HEAD
   const { user, setCount, setCartQty, toast, curTick } = useApp();
+=======
+  const { user, setCount, setCartQty, toast } = useApp();
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const [view, setView] = useState<CartView | null>(null);
   const [promo, setPromoCode] = useState("");
   const [applied, setApplied] = useState("");
@@ -40,10 +48,13 @@ export default function CartClient() {
 
   useEffect(() => { const c = getPromo(); setPromoCode(c); setApplied(c); void load(c).then((v) => { if (v && v.lines.length) { fetch(`/api/recommendations?product=${v.lines[0].productId}&exclude=${v.lines.map((l) => l.productId).join(",")}`).then((r) => r.json()).then((d) => setRecs(d.items ?? [])).catch(() => {}); } }); const b = readBackup(); setBackup(b?.items.length ?? 0); }, [load]);
 
+<<<<<<< HEAD
   // the server has stored a new display currency: price the bag again in it (skip the first run, load() already did that)
   const firstTick = useRef(curTick);
   useEffect(() => { if (curTick !== firstTick.current) void load(applied); }, [curTick]); // eslint-disable-line react-hooks/exhaustive-deps
 
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const change = async (variantId: number, qty: number) => {
     setBusy(variantId);
     try { await setCartQty(variantId, qty); await load(applied); } catch (e) { toast(e instanceof ApiError ? e.message : "Could not update your bag", "err"); await load(applied); }
@@ -84,7 +95,11 @@ export default function CartClient() {
           <div>
             {view.lines.map((l) => (
               <div key={l.variantId} className="line">
+<<<<<<< HEAD
                 <Link href={`/product/${l.slug}`} className="line-img" aria-label={l.name}><ProductImage thumb sub={l.subSlug} name={l.name} colour={l.colourHex} seed={l.sku} imageUrl={l.imageUrl} /></Link>
+=======
+                <Link href={`/product/${l.slug}`} className="line-img" aria-label={l.name}><ProductImage sub={l.subSlug} name={l.name} colour={l.colourHex} seed={l.sku} imageUrl={l.imageUrl} /></Link>
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
                 <div style={{ minWidth: 0 }}>
                   <Link href={`/product/${l.slug}`} className="bold h4">{l.name}</Link>
                   <p className="sm muted mt-1">{[l.size, l.colour, l.material].filter(Boolean).join(" · ")}</p>

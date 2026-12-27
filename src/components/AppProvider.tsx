@@ -2,7 +2,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, AlertTriangle, Info } from 'lucide-react';
+<<<<<<< HEAD
 import { pkrToGbp } from '@/lib/money';
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 import { api, ApiError, backupCart, clearGuestCart, flushDiagnostics, getGuestCart, reportClientError, setGuestCart, type GuestItem } from '@/lib/apiClient';
 
 export interface AppUser { id: number; fullName: string; email: string; role: string; region: 'PK' | 'UK'; emailVerified: boolean }
@@ -14,6 +17,7 @@ interface Ctx {
   addToCart: (variantId: number, qty: number, priceSeenPkr: number) => Promise<boolean>;
   setCartQty: (variantId: number, qty: number) => Promise<void>;
   setCount: (n: number) => void;
+<<<<<<< HEAD
   toggleWish: (productId: number, silent?: boolean) => Promise<void>;
   setCurrency: (c: 'PKR' | 'GBP') => Promise<void>;
   /** Show a currency chosen elsewhere (e.g. the checkout address country) without touching the cookie. */
@@ -30,16 +34,30 @@ const AppCtx = createContext<Ctx | null>(null);
 export const useApp = () => { const c = useContext(AppCtx); if (!c) throw new Error('useApp outside provider'); return c; };
 
 export default function AppProvider({ initial, children }: { initial: { user: AppUser | null; currency: 'PKR' | 'GBP'; cartCount: number; wishlist: number[]; fx: { rate: number; margin: number } | null }; children: ReactNode }) {
+=======
+  toggleWish: (productId: number) => Promise<void>;
+  setCurrency: (c: 'PKR' | 'GBP') => Promise<void>;
+  signOut: () => Promise<void>;
+  afterLogin: () => void;
+}
+const AppCtx = createContext<Ctx | null>(null);
+export const useApp = () => { const c = useContext(AppCtx); if (!c) throw new Error('useApp outside provider'); return c; };
+
+export default function AppProvider({ initial, children }: { initial: { user: AppUser | null; currency: 'PKR' | 'GBP'; cartCount: number; wishlist: number[] }; children: ReactNode }) {
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const router = useRouter();
   const [user] = useState(initial.user);
   const [cartCount, setCount] = useState(initial.cartCount);
   const [wishlist, setWishlist] = useState(initial.wishlist);
+<<<<<<< HEAD
   const [wantedCurrency, setCurrencyState] = useState<'PKR' | 'GBP'>(initial.currency);
   // without an exchange rate prices can only be shown in PKR (never a pound sign on a rupee amount)
   const currency: 'PKR' | 'GBP' = wantedCurrency === 'GBP' && !initial.fx ? 'PKR' : wantedCurrency;
   const [curTick, setCurTick] = useState(0);
   // The server re-sends its currency after a navigation (login, region change): follow it.
   useEffect(() => { setCurrencyState(initial.currency); }, [initial.currency]);
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const [toasts, setToasts] = useState<Toast[]>([]);
   const tid = useRef(0);
   const isCustomer = !user || user.role === 'customer';
@@ -61,12 +79,15 @@ export default function AppProvider({ initial, children }: { initial: { user: Ap
     return () => { window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onRej); window.removeEventListener('online', onOnline); };
   }, [user]);
 
+<<<<<<< HEAD
   // Guests keep favourites in this browser (no sign-in needed); they are merged into the account at login.
   useEffect(() => {
     if (user) return;
     try { const raw = JSON.parse(localStorage.getItem(GUEST_WISH) || '[]'); if (Array.isArray(raw)) setWishlist(raw.filter((n) => Number.isInteger(n))); } catch { /* ignore */ }
   }, [user]);
 
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   const addToCart = useCallback(async (variantId: number, qty: number, priceSeenPkr: number) => {
     try {
       if (user) {
@@ -106,6 +127,7 @@ export default function AppProvider({ initial, children }: { initial: { user: Ap
     }
   }, [user]);
 
+<<<<<<< HEAD
   const toggleWish = useCallback(async (productId: number, silent?: boolean) => {
     const on = !wishlist.includes(productId);
     if (!user) {
@@ -115,11 +137,17 @@ export default function AppProvider({ initial, children }: { initial: { user: Ap
       if (!silent) toast(on ? 'Saved to your favourites' : 'Removed from your favourites', 'ok');
       return;
     }
+=======
+  const toggleWish = useCallback(async (productId: number) => {
+    if (!user) { toast(<span>Please <a href={`/login?next=${encodeURIComponent(location.pathname + location.search)}`}>sign in</a> to save items to your wishlist.</span>, 'info'); return; }
+    const on = !wishlist.includes(productId);
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     setWishlist((w) => (on ? [...w, productId] : w.filter((x) => x !== productId)));
     try { await api('/api/wishlist', { body: { productId, on } }); toast(on ? 'Saved to your wishlist' : 'Removed from your wishlist', 'ok'); }
     catch (e) { setWishlist((w) => (on ? w.filter((x) => x !== productId) : [...w, productId])); toast(e instanceof ApiError ? e.message : 'Could not update wishlist', 'err'); }
   }, [user, wishlist, toast]);
 
+<<<<<<< HEAD
   const setCurrency = useCallback(async (c: 'PKR' | 'GBP') => {
     if (c === 'GBP' && !initial.fx) { toast('The GBP exchange rate is not available right now. Prices stay in PKR.', 'err'); return; }
     setCurrencyState(c); // prices on the page change immediately, no refresh needed
@@ -138,12 +166,22 @@ export default function AppProvider({ initial, children }: { initial: { user: Ap
       for (const id of ids) if (Number.isInteger(id)) void api('/api/wishlist', { body: { productId: id, on: true } }).catch(() => {});
     } catch { /* ignore */ }
   }, []);
+=======
+  const setCurrency = useCallback(async (c: 'PKR' | 'GBP') => { await api('/api/currency', { body: { currency: c } }); router.refresh(); }, [router]);
+  const signOut = useCallback(async () => { await api('/api/auth/logout', { body: {} }); clearGuestCart(); window.location.href = '/'; }, []);
+  const afterLogin = useCallback(() => { clearGuestCart(); }, []);
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 
   // keep a local copy of the cart for crash recovery
   useEffect(() => { if (!user) backupCart(getGuestCart()); }, [user, cartCount]);
 
+<<<<<<< HEAD
   const value = useMemo<Ctx>(() => ({ user, currency, cartCount, wishlist, toast, addToCart, setCartQty, setCount, toggleWish, setCurrency, syncCurrency, money, curTick, signOut, afterLogin }),
     [user, currency, cartCount, wishlist, toast, addToCart, setCartQty, toggleWish, setCurrency, syncCurrency, money, curTick, signOut, afterLogin]);
+=======
+  const value = useMemo<Ctx>(() => ({ user, currency: initial.currency, cartCount, wishlist, toast, addToCart, setCartQty, setCount, toggleWish, setCurrency, signOut, afterLogin }),
+    [user, initial.currency, cartCount, wishlist, toast, addToCart, setCartQty, toggleWish, setCurrency, signOut, afterLogin]);
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   void isCustomer;
 
   return (

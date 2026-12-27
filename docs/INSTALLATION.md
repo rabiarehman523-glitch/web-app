@@ -7,7 +7,11 @@
 
 ## A. Local development (embedded database)
 ```bash
+<<<<<<< HEAD
 unzip metro-shoes-nextjs.zip && cd metro-shoes
+=======
+unzip maison-sole-nextjs.zip && cd maison-sole
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 npm install
 npm run dev
 ```

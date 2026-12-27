@@ -78,7 +78,11 @@ function OrderBody({ o, rules }: { o: any; rules: any }) {
           <p className="sm mt-1"><strong>Deliver to:</strong> {a.recipientName}, {a.line1}, {a.city} {a.postcode} · {countryName(a.country)}</p>
         </div>
         {CUSTOMER_CANCELLABLE.includes(status) && <CancelOrder orderNo={o.order_no} />}
+<<<<<<< HEAD
         {["picking_packing", "dispatched", "out_for_delivery"].includes(status) && <Note kind="info">This order is already being prepared, so it can no longer be cancelled online. Contact Metro Shoes on +92 42 111 000 111 and we will help.</Note>}
+=======
+        {["picking_packing", "dispatched", "out_for_delivery"].includes(status) && <Note kind="info">This order is already being prepared, so it can no longer be cancelled online. Contact Maison Sole on +92 42 111 000 111 and we will help.</Note>}
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
         {withinWindow && <ReturnForm orderNo={o.order_no} days={rules.returnDays} items={o.items.map((i: any) => ({ id: i.id, name: i.name, size: i.size, colour: i.colour, qty: i.qty, returnable: i.returnable, is_sale: i.is_sale, returned: returned.get(i.id) ?? 0 }))} />}
         {status === "delivered" && !withinWindow && <p className="xs muted">The {rules.returnDays}-day return window for this order has closed.</p>}
       </aside>

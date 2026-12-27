@@ -17,7 +17,11 @@ export const productSchema = z.object({
   pricePkr: z.coerce.number().positive('Enter a price greater than 0').max(5_000_000),
   salePricePkr: z.preprocess((v) => (v === '' || v == null ? null : v), z.coerce.number().positive().nullable()),
   material: z.string().trim().max(60).optional().default(''),
+<<<<<<< HEAD
   imageUrl: z.string({ error: 'Enter the photo URL' }).trim().min(1, 'Enter the photo URL').url('Enter a valid https image URL').startsWith('https://', 'Image URL must start with https://'),
+=======
+  imageUrl: z.preprocess((v) => (v === '' ? null : v), z.string().trim().url('Enter a valid https image URL').startsWith('https://', 'Image URL must start with https://').nullable().optional()),
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
   isReturnable: z.boolean().optional().default(true),
 }).superRefine((v, ctx) => {
   if (v.salePricePkr != null && v.salePricePkr >= v.pricePkr) ctx.addIssue({ code: 'custom', path: ['salePricePkr'], message: 'The sale price must be lower than the normal price' });
@@ -73,6 +77,7 @@ export async function setProductStatus(staff: SessionUser, id: number, status: '
   await d.query(`update products set status = $2 where id = $1`, [id, status]);
 }
 
+<<<<<<< HEAD
 /** Delete a product (administrators only). A product that already appears on an order cannot be erased without breaking
  *  order history, so it is discontinued (hidden from the shop) instead. */
 export async function deleteProduct(staff: SessionUser, id: number) {
@@ -86,6 +91,8 @@ export async function deleteProduct(staff: SessionUser, id: number) {
   return { deleted: true, discontinued: false };
 }
 
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 const variantSchema = z.object({
   colour: z.string().trim().min(2, 'Enter a colour'),
   size: z.string().trim().max(10).optional().default(''),

@@ -34,7 +34,11 @@ export async function sendVerification(userId: number, email: string, name: stri
   const d = await db();
   const raw = await issueToken(userId, 'verify_email', 60 * 24);
   const link = `${appUrl()}/verify-email?token=${raw}`;
+<<<<<<< HEAD
   await d.query(`insert into notifications(audience,user_id,channel,recipient,subject,body) values ('customer',$1,'email',$2,'Verify your Metro Shoes email address',$3)`,
+=======
+  await d.query(`insert into notifications(audience,user_id,channel,recipient,subject,body) values ('customer',$1,'email',$2,'Verify your Maison Sole email address',$3)`,
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     [userId, email, `Hi ${name}, please verify your email address to place your first order: ${link} (valid for 24 hours).`]);
   return link;
 }
@@ -54,7 +58,11 @@ export async function requestPasswordReset(emailRaw: string) {
   if (!u) return { devLink: undefined }; // do not reveal whether the email exists
   const raw = await issueToken(u.id, 'reset_password', rules.resetLinkMinutes);
   const link = `${appUrl()}/reset-password?token=${raw}`;
+<<<<<<< HEAD
   await d.query(`insert into notifications(audience,user_id,channel,recipient,subject,body) values ('customer',$1,'email',$2,'Reset your Metro Shoes password',$3)`,
+=======
+  await d.query(`insert into notifications(audience,user_id,channel,recipient,subject,body) values ('customer',$1,'email',$2,'Reset your Maison Sole password',$3)`,
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
     [u.id, email, `Hi ${u.full_name}, use this link to choose a new password: ${link} (expires in ${rules.resetLinkMinutes} minutes). If you did not ask for this, ignore this email.`]);
   return { devLink: showLinks() ? link : undefined };
 }

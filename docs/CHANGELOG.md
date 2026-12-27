@@ -1,5 +1,6 @@
 # Changelog
 
+<<<<<<< HEAD
 ## Final review round (20 December 2026)
 
 Verified every change request from the review notes in a production build, fixed what was still left over, and added tests.
@@ -28,6 +29,8 @@ Verified every change request from the review notes in a production build, fixed
 * Fixes: header search no longer shows out-of-date results when typing fast; prices never show a pound sign on a rupee amount if no exchange rate is available; removed products no longer count in a guest's favourites.
 
 
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 ## 1.8.0 - Speed (no behaviour changes)
 - Function region: `vercel.json` now pins the serverless functions to **bom1 (Mumbai)**, next to the Supabase project (`ap-south-1`). Before, functions ran in the US default region, so every database query crossed the world (about 200 ms each).
 - Fewer database round trips per page: home 8 -> 3 queries (guest), product page 8 -> 2, shop page 9 -> 6 (and run in parallel); signed-in pages 14 -> 6.
@@ -89,6 +92,10 @@ Verified every change request from the review notes in a production build, fixed
 * **Live photo sync:** `/api/photos/status` reports progress and `PhotoSync` refreshes the page data as photos arrive, so they show up without reloading.
 
 ## 1.5.0 - rebrand
+<<<<<<< HEAD
 * Application renamed to **Metro Shoes** everywhere (UI, page titles, emails, bank-transfer text, documents, package name). New logo: lowercase "m" of two arches (white + terracotta) with a two-weight wordmark; new favicon and `public/logo.svg` / `logo-mark.svg`.
+=======
+* Application renamed to **Maison Sole** everywhere (UI, page titles, emails, bank-transfer text, documents, package name). New logo: lowercase "m" of two arches (white + terracotta) with a two-weight wordmark; new favicon and `public/logo.svg` / `logo-mark.svg`.
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 * Order numbers (`MS-YYYYMMDD-NNNN`) and product codes (`MS-…`) are unchanged because the brief requires that format.
 * Demo accounts moved to `@maisonsole.pk`. Delete the old `.data` folder if you ran a previous version in the same directory.

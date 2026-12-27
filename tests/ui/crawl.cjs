@@ -45,7 +45,11 @@ async function visit(page, tag, path) {
     const html = await (await fetch(BASE + '/track-order')).text();
     await ctx.close();
     // staff
+<<<<<<< HEAD
     for (const [who, em, pw] of [['admin', 'admin@metroshoes.pk', 'Admin@12345'], ['handler', 'handler@metroshoes.pk', 'Handler@123'], ['warehouse', 'warehouse@metroshoes.pk', 'Warehouse@123']]) {
+=======
+    for (const [who, em, pw] of [['admin', 'admin@maisonsole.pk', 'Admin@12345'], ['handler', 'handler@maisonsole.pk', 'Handler@123'], ['warehouse', 'warehouse@maisonsole.pk', 'Warehouse@123']]) {
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
       ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h } }); page = await ctx.newPage();
       await login(page, em, pw);
       const list = who === 'admin' ? ['/admin', '/admin/categories', '/admin/inventory', '/admin/logs', '/admin/orders', '/admin/outbox', '/admin/products', '/admin/promos', '/admin/returns', '/admin/settings', '/admin/users'] : ['/admin', '/admin/orders', '/admin/returns', '/admin/inventory'];

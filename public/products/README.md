@@ -8,8 +8,11 @@ Drop real photos here and the shop uses them automatically (no code change, no r
 * If any photo fails to load, the shop tries the next photo of the same product type, and finally shows a plain grey placeholder (never a broken image or a drawing).
 * Only use photos you own or are licensed to use.
 
+<<<<<<< HEAD
 **Small copies (speed):** after adding or changing photos run `npm run images:thumbs`. It makes a 480 px copy of each photo in `t/`; shop cards, the bag and search use these (about 25 KB instead of 150 KB). A photo without a small copy still works, it just loads the full size.
 
+=======
+>>>>>>> accc24dde0b0520475d4f20ac1806e4d3ee735b7
 Fastest: `npm run images:fetch` downloads free Pexels/Unsplash photos for every product (see the main README).
 
 Bulk import from your own links (needs normal internet): make a CSV with `code,url` lines, then `npm run images:import -- photos.csv`.
