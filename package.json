@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 {
   "name": "metro-shoes",
   "version": "1.0.0",
@@ -43,7 +43,7 @@
     "node": ">=20.9"
   }
 }
-=======
+
 
 {
   "name": "maison-sole",
@@ -89,4 +89,4 @@
     "node": ">=20.9"
   }
 }
->>>>>>> f3a4a9a90fa8143d0580d1637d7da2fcd1af9000
+
